@@ -24,7 +24,7 @@
     </div>
 @endif
 
-@if ($errors->any())
+@if (isset($errors) && $errors->any())
     <div class="alert alert-danger mb-3" role="alert">
         <div class="d-flex gap-2 align-items-center fw-semibold mb-2">
             <i class="bi bi-exclamation-triangle"></i>

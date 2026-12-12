@@ -32,6 +32,13 @@ class GuestPagesTest extends TestCase
         $this->get(route('register'))->assertOk();
     }
 
+    public function test_unknown_pages_render_the_custom_404_screen(): void
+    {
+        $this->get('/esta-pagina-no-existe')
+            ->assertNotFound()
+            ->assertSee('Te saliste del mapa');
+    }
+
     public function test_guests_are_redirected_from_private_areas(): void
     {
         $this->get(route('dashboard'))->assertRedirect(route('login'));
