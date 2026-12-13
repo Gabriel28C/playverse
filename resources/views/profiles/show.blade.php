@@ -6,6 +6,17 @@
         'request_sent' => 'Solicitud enviada',
         'request_received' => 'Solicitud recibida',
     ];
+
+    $games = $user->publicGames()
+        ->with('userGames')
+        ->orderByDesc('user_games.created_at')
+        ->get()
+        ->groupBy('pivot.status');
+
+    $playingGames = $games['playing'] ?? collect();
+    $wishlistGames = $games['wishlist'] ?? collect();
+    $completedGames = $games['completed'] ?? collect();
+    $droppedGames = $games['dropped'] ?? collect();
 @endphp
 
 @section('content')
@@ -133,6 +144,101 @@
                             </a>
                         @endforeach
                     </div>
+                @endif
+            </section>
+
+            <section class="pv-panel mb-3">
+                <div class="pv-panel-header">
+                    <h2 class="pv-panel-title">Catálogo de juegos</h2>
+                    <a href="{{ route('games.index') }}" class="fs-8 text-lime">Explorar catálogo</a>
+                </div>
+
+                @if ($playingGames->isEmpty() && $wishlistGames->isEmpty() && $completedGames->isEmpty() && $droppedGames->isEmpty())
+                    <x-empty-state icon="collection" title="Catálogo vacío" message="Aún no ha agregado juegos a su perfil." />
+                @else
+                    @if ($playingGames->isNotEmpty())
+                        <div class="mb-3">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <span class="pv-badge pv-badge-lime"><i class="bi bi-controller"></i> Jugando ({{ $playingGames->count() }})</span>
+                            </div>
+                            <div class="row g-2">
+                                @foreach ($playingGames as $game)
+                                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                                        <a href="{{ route('games.show', $game) }}" class="pv-game-mini">
+                                            <div class="pv-game-mini-cover" style="background: linear-gradient(135deg, {{ $game->color_from }}, {{ $game->color_to }})">{{ $game->icon }}</div>
+                                            <div class="pv-game-mini-info">
+                                                <div class="fw-semibold text-white text-truncate">{{ $game->name }}</div>
+                                                <x-game-status-badge :status="$game->pivot->status" :hours-played="$game->pivot->hours_played" />
+                                            </div>
+                                        </a>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    @if ($wishlistGames->isNotEmpty())
+                        <div class="mb-3">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <span class="pv-badge pv-badge-violet"><i class="bi bi-heart"></i> En lista ({{ $wishlistGames->count() }})</span>
+                            </div>
+                            <div class="row g-2">
+                                @foreach ($wishlistGames as $game)
+                                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                                        <a href="{{ route('games.show', $game) }}" class="pv-game-mini">
+                                            <div class="pv-game-mini-cover" style="background: linear-gradient(135deg, {{ $game->color_from }}, {{ $game->color_to }})">{{ $game->icon }}</div>
+                                            <div class="pv-game-mini-info">
+                                                <div class="fw-semibold text-white text-truncate">{{ $game->name }}</div>
+                                                <x-game-status-badge :status="$game->pivot->status" :hours-played="$game->pivot->hours_played" />
+                                            </div>
+                                        </a>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    @if ($completedGames->isNotEmpty())
+                        <div class="mb-3">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <span class="pv-badge pv-badge-cyan"><i class="bi bi-check2-circle"></i> Completados ({{ $completedGames->count() }})</span>
+                            </div>
+                            <div class="row g-2">
+                                @foreach ($completedGames as $game)
+                                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                                        <a href="{{ route('games.show', $game) }}" class="pv-game-mini">
+                                            <div class="pv-game-mini-cover" style="background: linear-gradient(135deg, {{ $game->color_from }}, {{ $game->color_to }})">{{ $game->icon }}</div>
+                                            <div class="pv-game-mini-info">
+                                                <div class="fw-semibold text-white text-truncate">{{ $game->name }}</div>
+                                                <x-game-status-badge :status="$game->pivot->status" :hours-played="$game->pivot->hours_played" />
+                                            </div>
+                                        </a>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    @if ($droppedGames->isNotEmpty())
+                        <div>
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <span class="pv-badge pv-badge-muted"><i class="bi bi-x-circle"></i> Dejados ({{ $droppedGames->count() }})</span>
+                            </div>
+                            <div class="row g-2">
+                                @foreach ($droppedGames as $game)
+                                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                                        <a href="{{ route('games.show', $game) }}" class="pv-game-mini">
+                                            <div class="pv-game-mini-cover" style="background: linear-gradient(135deg, {{ $game->color_from }}, {{ $game->color_to }})">{{ $game->icon }}</div>
+                                            <div class="pv-game-mini-info">
+                                                <div class="fw-semibold text-white text-truncate">{{ $game->name }}</div>
+                                                <x-game-status-badge :status="$game->pivot->status" :hours-played="$game->pivot->hours_played" />
+                                            </div>
+                                        </a>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                 @endif
             </section>
 

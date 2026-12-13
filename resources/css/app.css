@@ -3037,6 +3037,681 @@ hr {
 }
 
 /* -------------------------------------------------------------------------
+   Game ranking, store offers & system requirements
+   ------------------------------------------------------------------------- */
+.pv-ranking-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1rem;
+    background: var(--pv-surface);
+    border: 1px solid var(--pv-border);
+    border-radius: 14px;
+}
+
+.pv-ranking-podium {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.pv-rank-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0.65rem;
+    background: linear-gradient(160deg, var(--pv-surface-2), var(--pv-surface));
+    border: 1px solid var(--pv-border);
+    border-radius: var(--pv-radius);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pv-rank-card:hover {
+    border-color: var(--pv-border-strong);
+    transform: translateY(-4px);
+    box-shadow: var(--pv-shadow);
+}
+
+.pv-rank-card.is-first {
+    background:
+        radial-gradient(340px 180px at 100% 0%, rgba(193, 255, 69, 0.09), transparent 65%),
+        linear-gradient(160deg, var(--pv-surface-2), var(--pv-surface));
+    border-color: rgba(193, 255, 69, 0.28);
+}
+
+.pv-rank-card-top {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.2rem 0.25rem 0.65rem;
+}
+
+.pv-rank-position {
+    font-family: var(--pv-font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--pv-muted-2);
+    letter-spacing: -0.05em;
+}
+
+.pv-rank-card.is-first .pv-rank-position {
+    color: var(--pv-lime);
+}
+
+.pv-rank-card .pv-game-cover {
+    min-height: 148px;
+}
+
+.pv-rank-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.8rem 0.3rem 0.3rem;
+    margin-top: auto;
+}
+
+.pv-rank-card-link {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--pv-lime);
+}
+
+.pv-ranking-list {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.pv-ranking-row {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.65rem 0.8rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.pv-ranking-row:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--pv-border);
+}
+
+.pv-ranking-row-number {
+    flex-shrink: 0;
+    width: 1.7rem;
+    font-family: var(--pv-font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--pv-muted-2);
+    text-align: center;
+}
+
+.pv-ranking-game-icon {
+    display: grid;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--game-from), var(--game-to));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 11px;
+    place-items: center;
+}
+
+.pv-ranking-row-stat {
+    text-align: right;
+}
+
+.pv-ranking-row-stat strong {
+    display: block;
+    font-family: var(--pv-font-display);
+    font-size: 0.95rem;
+    color: var(--pv-text);
+}
+
+.pv-ranking-row-stat span {
+    display: block;
+    font-size: 0.62rem;
+    color: var(--pv-muted-2);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.pv-ranking-note {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    padding: 0.85rem 1rem;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: var(--pv-muted);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed var(--pv-border);
+    border-radius: 12px;
+}
+
+.pv-ranking-note i {
+    margin-top: 0.1rem;
+    color: var(--pv-cyan);
+}
+
+.pv-store-offers {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.pv-store-offer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.022);
+    border: 1px solid var(--pv-border);
+    border-radius: 14px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.pv-store-offer:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--pv-border-strong);
+}
+
+.pv-store-offer.is-recommended {
+    background: linear-gradient(100deg, rgba(193, 255, 69, 0.055), rgba(255, 255, 255, 0.02));
+    border-color: rgba(193, 255, 69, 0.24);
+}
+
+.pv-store-mark {
+    display: grid;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #080b11;
+    letter-spacing: -0.03em;
+    background: var(--store-color);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    place-items: center;
+}
+
+.pv-store-info {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.pv-store-name {
+    font-weight: 600;
+    color: #fff;
+}
+
+.pv-store-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
+    align-items: center;
+    margin-top: 0.35rem;
+    font-size: 0.7rem;
+    color: var(--pv-muted-2);
+}
+
+.pv-store-meta .pv-badge {
+    padding: 0.18rem 0.45rem;
+    font-size: 0.62rem;
+}
+
+.pv-store-side {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    margin-left: auto;
+}
+
+.pv-store-price {
+    text-align: right;
+}
+
+.pv-store-price strong {
+    display: block;
+    font-family: var(--pv-font-display);
+    font-size: 1.02rem;
+}
+
+.pv-store-price span {
+    display: block;
+    font-size: 0.6rem;
+    color: var(--pv-muted-2);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.pv-offer-note {
+    display: flex;
+    gap: 0.55rem;
+    align-items: flex-start;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.72rem;
+    color: var(--pv-muted);
+    background: rgba(66, 232, 255, 0.035);
+    border: 1px solid rgba(66, 232, 255, 0.12);
+    border-radius: 11px;
+}
+
+.pv-offer-note i {
+    margin-top: 0.1rem;
+    color: var(--pv-cyan);
+}
+
+.pv-rank-spotlight {
+    background:
+        radial-gradient(400px 180px at 100% 0%, rgba(193, 255, 69, 0.1), transparent 65%),
+        var(--pv-surface);
+    border-color: rgba(193, 255, 69, 0.18);
+}
+
+.pv-rank-spotlight-number {
+    font-family: var(--pv-font-display);
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--pv-lime);
+    letter-spacing: -0.07em;
+}
+
+.pv-requirements-card {
+    height: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--pv-border);
+    border-radius: 14px;
+}
+
+.pv-requirements-card.is-recommended {
+    background: linear-gradient(150deg, rgba(193, 255, 69, 0.045), rgba(255, 255, 255, 0.02));
+    border-color: rgba(193, 255, 69, 0.18);
+}
+
+.pv-requirements-head {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.7rem;
+    border-bottom: 1px solid var(--pv-border);
+}
+
+.pv-requirements-list {
+    display: grid;
+    gap: 0.55rem;
+}
+
+.pv-requirement {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: baseline;
+}
+
+.pv-requirement-label {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--pv-muted-2);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.pv-requirement-label i {
+    color: var(--pv-muted);
+}
+
+.pv-requirement-value {
+    font-size: 0.8rem;
+    color: var(--pv-text);
+}
+
+.pv-requirement-note {
+    display: flex;
+    gap: 0.4rem;
+    align-items: flex-start;
+    padding-top: 0.7rem;
+    margin: 0.8rem 0 0;
+    font-size: 0.7rem;
+    color: var(--pv-muted);
+    border-top: 1px dashed var(--pv-border);
+}
+
+.pv-requirement-note i {
+    margin-top: 0.1rem;
+    color: var(--pv-cyan);
+}
+
+.pv-compat-check {
+    padding: 1rem;
+    background: rgba(139, 108, 255, 0.035);
+    border: 1px solid rgba(139, 108, 255, 0.14);
+    border-radius: 14px;
+}
+
+.pv-compat-icon {
+    display: grid;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    color: var(--pv-lime);
+    background: rgba(193, 255, 69, 0.08);
+    border: 1px solid rgba(193, 255, 69, 0.16);
+    border-radius: 10px;
+    place-items: center;
+}
+
+.pv-check-item {
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.76rem;
+    color: var(--pv-muted);
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--pv-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pv-check-item:has(input:checked) {
+    color: var(--pv-text);
+    background: rgba(193, 255, 69, 0.05);
+    border-color: rgba(193, 255, 69, 0.25);
+}
+
+.pv-check-item input {
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: var(--pv-lime);
+}
+
+.pv-compat-result {
+    padding: 0.6rem 0.75rem;
+    margin-top: 0.7rem;
+    font-size: 0.75rem;
+    color: var(--pv-muted);
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--pv-border);
+    border-radius: 9px;
+}
+
+.pv-compat-result.is-ready {
+    color: #d9ff8e;
+    background: rgba(193, 255, 69, 0.07);
+    border-color: rgba(193, 255, 69, 0.2);
+}
+
+/* -------------------------------------------------------------------------
+   Game index: trending, friends games, game cards
+   ------------------------------------------------------------------------- */
+.pv-section {
+    margin-bottom: 2rem;
+}
+
+.pv-game-card-trending .pv-game-cover,
+.pv-game-card-friends .pv-game-cover {
+    min-height: 160px;
+}
+
+.pv-friends-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    background: var(--pv-surface-2);
+    border: 1px solid var(--pv-border);
+    border-radius: 10px;
+    font-size: 0.7rem;
+    color: var(--pv-text);
+    white-space: nowrap;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    pointer-events: none;
+}
+
+.pv-friends-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--pv-border);
+}
+
+.pv-game-card-friends {
+    position: relative;
+}
+
+.pv-game-card-friends:hover .pv-friends-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pv-friend-group {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    margin: 0.2rem 0;
+}
+
+.pv-friend-group i {
+    color: var(--pv-cyan);
+    font-size: 0.65rem;
+}
+
+/* -------------------------------------------------------------------------
+   Game show: best offer, friends with game
+   ------------------------------------------------------------------------- */
+.pv-best-offer-highlight {
+    background:
+        radial-gradient(300px 150px at 100% 0%, rgba(193, 255, 69, 0.08), transparent 65%),
+        var(--pv-surface);
+    border-color: rgba(193, 255, 69, 0.2);
+}
+
+.pv-best-offer-highlight .pv-store-offer {
+    background: rgba(193, 255, 69, 0.04);
+    border-color: rgba(193, 255, 69, 0.25);
+}
+
+.pv-friends-with-game {
+    background:
+        radial-gradient(300px 150px at 0% 0%, rgba(66, 232, 255, 0.06), transparent 65%),
+        var(--pv-surface);
+    border-color: rgba(66, 232, 255, 0.18);
+}
+
+.pv-friend-mini-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem;
+    min-width: 90px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--pv-border);
+    border-radius: 12px;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pv-friend-mini-card:hover {
+    background: rgba(66, 232, 255, 0.05);
+    border-color: rgba(66, 232, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.pv-friend-mini-card .pv-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+}
+
+.pv-online-dot {
+    position: relative;
+    top: -10px;
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: var(--pv-lime);
+    border: 2px solid var(--pv-bg);
+    border-radius: 50%;
+}
+
+/* -------------------------------------------------------------------------
+   Game status badge
+   ------------------------------------------------------------------------- */
+.pv-game-status-badge {
+    display: inline-flex;
+    gap: 0.25rem;
+    align-items: center;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 999px;
+}
+
+.pv-game-status-badge.pv-badge-lime {
+    background: rgba(193, 255, 69, 0.12);
+    color: var(--pv-lime);
+    border: 1px solid rgba(193, 255, 69, 0.25);
+}
+
+.pv-game-status-badge.pv-badge-cyan {
+    background: rgba(66, 232, 255, 0.12);
+    color: var(--pv-cyan);
+    border: 1px solid rgba(66, 232, 255, 0.25);
+}
+
+.pv-game-status-badge.pv-badge-violet {
+    background: rgba(139, 108, 255, 0.12);
+    color: var(--pv-violet);
+    border: 1px solid rgba(139, 108, 255, 0.25);
+}
+
+.pv-game-status-badge.pv-badge-muted {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--pv-muted);
+    border: 1px solid var(--pv-border);
+}
+
+/* -------------------------------------------------------------------------
+   Game mini card (profile catalog)
+   ------------------------------------------------------------------------- */
+.pv-game-mini {
+    display: flex;
+    flex-direction: column;
+    background: var(--pv-surface);
+    border: 1px solid var(--pv-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+}
+
+.pv-game-mini:hover {
+    transform: translateY(-3px);
+    border-color: var(--pv-border-strong);
+    box-shadow: var(--pv-shadow);
+}
+
+.pv-game-mini-cover {
+    display: grid;
+    aspect-ratio: 16/9;
+    place-items: center;
+    font-size: 2rem;
+}
+
+.pv-game-mini-info {
+    padding: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.pv-game-mini-info .fw-semibold {
+    font-size: 0.8rem;
+}
+
+.pv-game-mini-info .pv-game-status-badge {
+    align-self: flex-start;
+}
+
+@media (max-width: 767.98px) {
+    .pv-friends-tooltip {
+        left: 0;
+        right: 0;
+        transform: none;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .pv-friends-tooltip::after {
+        left: 1rem;
+    }
+
+    .pv-friend-mini-card {
+        min-width: 80px;
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .pv-ranking-podium {
+        grid-template-columns: 1fr;
+    }
+
+    .pv-ranking-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pv-store-side {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 0.2rem;
+    }
+
+    .pv-store-price {
+        text-align: left;
+    }
+
+    .pv-requirement {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+    }
+}
+
+/* -------------------------------------------------------------------------
    Responsive
    ------------------------------------------------------------------------- */
 @media (max-width: 1199.98px) {

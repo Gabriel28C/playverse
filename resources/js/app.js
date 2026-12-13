@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initIncomingCalls();
     initCallPage();
     initJitsi();
+    initCompatibilityCheck();
     initKeyboardShortcuts();
 });
 
@@ -392,6 +393,35 @@ function initJitsi() {
     };
 
     document.body.appendChild(script);
+}
+
+function initCompatibilityCheck() {
+    document.querySelectorAll('[data-compat-check]').forEach((check) => {
+        const items = [...check.querySelectorAll('[data-compat-item]')];
+        const result = check.querySelector('[data-compat-result]');
+        if (!items.length || !result) return;
+
+        const update = () => {
+            const done = items.filter((item) => item.checked).length;
+            const total = items.length;
+            const ready = done === total;
+
+            result.hidden = false;
+            result.classList.toggle('is-ready', ready);
+            result.replaceChildren();
+
+            const icon = document.createElement('i');
+            icon.className = `bi ${ready ? 'bi-check2-circle' : 'bi-info-circle'} me-1`;
+            result.appendChild(icon);
+            result.appendChild(document.createTextNode(
+                ready
+                    ? 'Todo listo: según tu checklist, tu equipo cumple los requisitos mínimos.'
+                    : `Llevas ${done} de ${total} comprobaciones. Revisa las especificaciones para confirmar que tu equipo es compatible.`,
+            ));
+        };
+
+        items.forEach((item) => item.addEventListener('change', update));
+    });
 }
 
 function initKeyboardShortcuts() {

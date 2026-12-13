@@ -17,8 +17,11 @@
 <a class="pv-side-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
     <i class="bi bi-grid-1x2"></i><span>Inicio</span>
 </a>
-<a class="pv-side-link {{ request()->routeIs('games.*') ? 'active' : '' }}" href="{{ route('games.index') }}">
+<a class="pv-side-link {{ request()->routeIs('games.index', 'games.show') ? 'active' : '' }}" href="{{ route('games.index') }}">
     <i class="bi bi-controller"></i><span>Explorar juegos</span>
+</a>
+<a class="pv-side-link {{ request()->routeIs('games.ranking') ? 'active' : '' }}" href="{{ route('games.ranking') }}">
+    <i class="bi bi-trophy"></i><span>Ranking de juegos</span>
 </a>
 <a class="pv-side-link {{ request()->routeIs('communities.*') || request()->routeIs('threads.*') ? 'active' : '' }}" href="{{ route('communities.index') }}">
     <i class="bi bi-people"></i><span>Comunidades</span>

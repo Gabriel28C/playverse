@@ -70,6 +70,7 @@ class AuthenticatedPagesTest extends TestCase
             route('dashboard'),
             route('search', ['q' => 'Valorant']),
             route('games.index'),
+            route('games.ranking'),
             route('games.show', $game),
             route('players.index'),
             route('profiles.show', $friend),

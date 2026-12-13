@@ -219,4 +219,26 @@ class User extends Authenticatable
     {
         return $this->receivedMessages()->whereNull('read_at')->count();
     }
+
+    public function games(): BelongsToMany
+    {
+        return $this->belongsToMany(Game::class, 'user_games')
+            ->withPivot(['id', 'status', 'hours_played', 'notes', 'public'])
+            ->withTimestamps();
+    }
+
+    public function publicGames(): BelongsToMany
+    {
+        return $this->games()->wherePivot('public', true);
+    }
+
+    public function playingGames(): BelongsToMany
+    {
+        return $this->games()->wherePivot('status', 'playing');
+    }
+
+    public function wishlistGames(): BelongsToMany
+    {
+        return $this->games()->wherePivot('status', 'wishlist');
+    }
 }

@@ -38,6 +38,37 @@
         @error('sort_order')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
 
+    <div class="col-md-4">
+        <label for="developer" class="form-label">Desarrollador <span class="text-muted fw-normal">(opcional)</span></label>
+        <input type="text" class="form-control @error('developer') is-invalid @enderror" id="developer" name="developer" value="{{ old('developer', $game->developer ?? '') }}" placeholder="Ej. Riot Games" maxlength="120">
+        @error('developer')<div class="invalid-feedback">{{ $message }}</div>@enderror
+    </div>
+
+    <div class="col-md-4">
+        <label for="publisher" class="form-label">Distribuidora <span class="text-muted fw-normal">(opcional)</span></label>
+        <input type="text" class="form-control @error('publisher') is-invalid @enderror" id="publisher" name="publisher" value="{{ old('publisher', $game->publisher ?? '') }}" placeholder="Ej. Xbox Game Studios" maxlength="120">
+        @error('publisher')<div class="invalid-feedback">{{ $message }}</div>@enderror
+    </div>
+
+    <div class="col-md-4">
+        <label for="release_date" class="form-label">Lanzamiento <span class="text-muted fw-normal">(opcional)</span></label>
+        <input type="date" class="form-control @error('release_date') is-invalid @enderror" id="release_date" name="release_date" value="{{ old('release_date', isset($game) && $game->release_date ? $game->release_date->format('Y-m-d') : '') }}">
+        @error('release_date')<div class="invalid-feedback">{{ $message }}</div>@enderror
+    </div>
+
+    <div class="col-md-8">
+        <label for="platforms" class="form-label">Plataformas <span class="text-muted fw-normal">(opcional)</span></label>
+        <input type="text" class="form-control @error('platforms') is-invalid @enderror" id="platforms" name="platforms" value="{{ old('platforms', isset($game) ? implode(', ', $game->platforms ?? []) : '') }}" placeholder="PC, PlayStation 5, Xbox Series X|S, Nintendo Switch" maxlength="300">
+        <div class="form-text fs-8">Separa cada plataforma con una coma.</div>
+        @error('platforms')<div class="invalid-feedback">{{ $message }}</div>@enderror
+    </div>
+
+    <div class="col-md-4">
+        <label for="official_url" class="form-label">Sitio oficial <span class="text-muted fw-normal">(opcional)</span></label>
+        <input type="url" class="form-control @error('official_url') is-invalid @enderror" id="official_url" name="official_url" value="{{ old('official_url', $game->official_url ?? '') }}" placeholder="https://..." maxlength="255">
+        @error('official_url')<div class="invalid-feedback">{{ $message }}</div>@enderror
+    </div>
+
     <div class="col-md-6">
         <label for="players_label" class="form-label">Jugadores <span class="text-muted fw-normal">(opcional)</span></label>
         <input type="text" class="form-control @error('players_label') is-invalid @enderror" id="players_label" name="players_label" value="{{ old('players_label', $game->players_label ?? '') }}" placeholder="Ej. 5v5 · Multijugador" maxlength="40">

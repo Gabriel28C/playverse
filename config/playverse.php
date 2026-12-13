@@ -25,6 +25,22 @@ return [
         'Crossplay' => 'Crossplay',
     ],
 
+    'stores' => [
+        'steam' => ['label' => 'Steam', 'initials' => 'ST', 'color' => '#66c0f4'],
+        'epic' => ['label' => 'Epic Games Store', 'initials' => 'EP', 'color' => '#f5f5f5'],
+        'playstation' => ['label' => 'PlayStation Store', 'initials' => 'PS', 'color' => '#4f8ef7'],
+        'xbox' => ['label' => 'Xbox Store', 'initials' => 'XB', 'color' => '#52c46a'],
+        'nintendo' => ['label' => 'Nintendo eShop', 'initials' => 'NS', 'color' => '#ff5c5c'],
+        'microsoft' => ['label' => 'Microsoft Store', 'initials' => 'MS', 'color' => '#4cc2ff'],
+        'riot' => ['label' => 'Riot Client', 'initials' => 'RG', 'color' => '#ff4655'],
+        'ea' => ['label' => 'EA App', 'initials' => 'EA', 'color' => '#ff6b3d'],
+        'gog' => ['label' => 'GOG', 'initials' => 'G', 'color' => '#a97cff'],
+        'hoyoverse' => ['label' => 'HoYoverse', 'initials' => 'HY', 'color' => '#42e8ff'],
+        'googleplay' => ['label' => 'Google Play', 'initials' => 'GP', 'color' => '#34a853'],
+        'appstore' => ['label' => 'App Store', 'initials' => 'AS', 'color' => '#0a84ff'],
+        'battlenet' => ['label' => 'Battle.net', 'initials' => 'BN', 'color' => '#148eff'],
+    ],
+
     'skill_levels' => [
         'casual' => 'Casual',
         'intermedio' => 'Intermedio',

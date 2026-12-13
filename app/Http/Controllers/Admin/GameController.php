@@ -29,6 +29,7 @@ class GameController extends Controller
     {
         $data = $request->validated();
         $data['slug'] = $this->uniqueSlug($data['name']);
+        $data['platforms'] = $this->normalizePlatforms($data['platforms'] ?? null);
         $data['is_featured'] = $request->boolean('is_featured');
         $data['is_active'] = $request->boolean('is_active');
         $data['sort_order'] = $data['sort_order'] ?? 0;
@@ -48,6 +49,7 @@ class GameController extends Controller
     public function update(AdminGameRequest $request, Game $game)
     {
         $data = $request->validated();
+        $data['platforms'] = $this->normalizePlatforms($data['platforms'] ?? null);
         $data['is_featured'] = $request->boolean('is_featured');
         $data['is_active'] = $request->boolean('is_active');
         $data['sort_order'] = $data['sort_order'] ?? 0;
@@ -81,5 +83,18 @@ class GameController extends Controller
         }
 
         return $slug;
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function normalizePlatforms(?string $platforms): array
+    {
+        return collect(explode(',', (string) $platforms))
+            ->map(fn (string $platform) => trim($platform))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
     }
 }

@@ -48,6 +48,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/buscar', SearchController::class)->name('search');
 
     Route::get('/juegos', [GameController::class, 'index'])->name('games.index');
+    Route::get('/juegos/ranking', [GameController::class, 'ranking'])->name('games.ranking');
     Route::get('/juegos/{game}', [GameController::class, 'show'])->name('games.show');
 
     Route::get('/jugadores', [ProfileController::class, 'index'])->name('players.index');
