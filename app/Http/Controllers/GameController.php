@@ -79,7 +79,17 @@ class GameController extends Controller
                     ])
                     ->orderByDesc('friends_count')
                     ->take(8)
-                    ->get();
+                    ->get()
+                    ->each(function ($game) use ($friendIds) {
+                        // Ensure friends_count attribute exists even if withCount fails
+                        if (! isset($game->friends_count)) {
+                            $game->friends_count = $game->users
+                                ->whereIn('id', $friendIds)
+                                ->where('pivot.public', true)
+                                ->where('pivot.status', '!=', 'dropped')
+                                ->count();
+                        }
+                    });
             }
         }
 

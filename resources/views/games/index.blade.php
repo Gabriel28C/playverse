@@ -89,7 +89,7 @@
                         $friendsWishlist = $game->users
                             ->where('pivot.status', 'wishlist')
                             ->pluck('name');
-                        $totalFriends = $game->friends_count;
+                        $totalFriends = $game->friends_count ?? $game->users->count();
                     @endphp
                     <div class="col-sm-6 col-lg-4 col-xl-3">
                         <a href="{{ route('games.show', $game) }}" class="pv-game-card pv-game-card-friends">
