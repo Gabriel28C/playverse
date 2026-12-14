@@ -47,7 +47,7 @@
             </div>
             <div class="row g-2">
                 @foreach ($trendingGames as $game)
-                    @php($stat = $game->playerStats->first())
+                    @php $stat = $game->playerStats->first(); @endphp
                     <div class="col-sm-6 col-lg-4 col-xl-2">
                         <a href="{{ route('games.show', $game) }}" class="pv-game-card pv-game-card-trending">
                             <x-game-cover :game="$game" />
@@ -72,6 +72,11 @@
         </section>
     @endif
 
+    @php
+        // Check if user has any friends at all (for the "no friends" message)
+        $hasFriends = auth()->check() && auth()->user()->friends()->count() > 0;
+    @endphp
+
     @if ($friendsGames->isNotEmpty())
         <section class="pv-section mb-4">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
@@ -89,7 +94,7 @@
                         $friendsWishlist = $game->users
                             ->where('pivot.status', 'wishlist')
                             ->pluck('name');
-                        $totalFriends = $game->friends_count ?? $game->users->count();
+                        $totalFriends = $game->friends_count ?? ($game->users?->count() ?? 0);
                     @endphp
                     <div class="col-sm-6 col-lg-4 col-xl-3">
                         <a href="{{ route('games.show', $game) }}" class="pv-game-card pv-game-card-friends">
@@ -123,6 +128,67 @@
                 @endforeach
             </div>
         </section>
+    @elseif ($hasFriends)
+        <!-- User has friends but none with games in catalog -->
+        <section class="pv-section mb-4">
+            <div class="pv-panel text-center py-4">
+                <div class="pv-empty-icon mx-auto mb-2"><i class="bi bi-people"></i></div>
+                <h3 class="h5 mb-1">Tus amigos aún no tienen juegos</h3>
+                <p class="fs-7 text-muted mb-3">Cuando agreguen juegos a su catálogo, aparecerán aquí.</p>
+                <a href="{{ route('friends.index') }}" class="btn btn-soft btn-sm">
+                    <i class="bi bi-person-plus"></i> Ver mis amigos
+                </a>
+            </div>
+        </section>
+    @elseif (auth()->check())
+        <!-- User has no friends at all -->
+        <section class="pv-section mb-4">
+            <div class="pv-panel text-center py-4">
+                <div class="pv-empty-icon mx-auto mb-2"><i class="bi bi-person-plus"></i></div>
+                <h3 class="h5 mb-1">No tienes amigos registrados</h3>
+                <p class="fs-7 text-muted mb-3">Agrega amigos para ver qué juegan y organizar partidas juntos.</p>
+                <a href="{{ route('players.index') }}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-search"></i> Buscar jugadores
+                </a>
+            </div>
+        </section>
+    @endif
+
+    <!-- Global recommendations (always shown) -->
+    @if ($trendingGames->isNotEmpty())
+        <section class="pv-section mb-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                    <h2 class="h4 mb-0">Recomendados globales</h2>
+                    <p class="fs-8 text-muted mb-0">Los juegos más populares de la comunidad.</p>
+                </div>
+                <a href="{{ route('games.ranking') }}" class="btn btn-soft btn-sm"><i class="bi bi-trophy"></i> Ver ranking completo</a>
+            </div>
+            <div class="row g-2">
+                @foreach ($trendingGames as $game)
+                    @php $stat = $game->playerStats->first(); @endphp
+                    <div class="col-sm-6 col-lg-4 col-xl-2">
+                        <a href="{{ route('games.show', $game) }}" class="pv-game-card pv-game-card-trending">
+                            <x-game-cover :game="$game" />
+                            <div class="pv-game-card-info">
+                                <div class="min-w-0">
+                                    <div class="fw-semibold text-white text-truncate">{{ $game->name }}</div>
+                                    <div class="fs-8 text-muted">{{ $game->genre }}</div>
+                                    @if ($stat)
+                                        <div class="fs-8 text-lime mt-1">
+                                            <i class="bi bi-people"></i> {{ number_format($stat->active_players) }} activos
+                                        </div>
+                                    @endif
+                                </div>
+                                <span class="pv-badge pv-badge-lime flex-shrink-0" title="Tendencia">
+                                    <i class="bi bi-graph-up-arrow"></i> Trending
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        </section>
     @endif
 
     <section class="pv-section">
@@ -140,7 +206,7 @@
         @else
             <div class="row g-3">
                 @foreach ($games as $game)
-                    @php($stat = $game->playerStats->first())
+                    @php $stat = $game->playerStats->first(); @endphp
                     <div class="col-sm-6 col-lg-4 col-xl-3">
                         <a href="{{ route('games.show', $game) }}" class="pv-game-card">
                             <x-game-cover :game="$game" />

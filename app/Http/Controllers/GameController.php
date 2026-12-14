@@ -89,6 +89,14 @@ class GameController extends Controller
                                 ->where('pivot.status', '!=', 'dropped')
                                 ->count();
                         }
+                        // Ensure users relationship is loaded for the view
+                        if (! $game->relationLoaded('users')) {
+                            $game->load(['users' => fn ($q) => $q
+                                ->whereIn('users.id', $friendIds)
+                                ->where('user_games.public', true)
+                                ->withPivot('status'),
+                            ]);
+                        }
                     });
             }
         }
